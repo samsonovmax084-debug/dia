@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eDocument UI</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-image: url('bg.png'); /* твоя картинка */
+    background-size: 100%; /* уменьшили до половины */
+
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+}
+
+
+/* контейнер карточки */
+.card {
+    width: 300px;
+    height: 500px;
+    perspective: 1000px;
+margin-bottom: 20%;
+}
+
+/* внутренняя часть */
+.card-inner {
+    width: 100%;
+    height: 90%;
+    position: relative;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+/* переворот */
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* стороны */
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* фронт */
+.card-front img,
+.card-back img {
+    width: 100%;
+    height: 105%;
+    object-fit: cover; 
+
+
+}
+
+/* задняя сторона */
+.card-back {
+    transform: rotateY(180deg);
+}
+
+.bottom-menu {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 2;
+}
+
+.bottom-menu img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+</style>
+</head>
+
+<body>
+
+
+<div class="card" onclick="flipCard()">
+    <div class="card-inner" id="card">
+        
+        <!-- ПЕРЕД -->
+        <div class="card-front">
+            <img src="pass1.jpeg" alt="front">
+        </div>
+
+        <!-- ЗАД -->
+        <div class="card-back">
+            <img src="back.jpeg" alt="back">
+        </div>
+
+    </div>
+</div>
+<!-- НИЖНЕЕ МЕНЮ -->
+<div class="bottom-menu">
+    <img src="menu.jpeg" alt="menu">
+</div>
+ 
+<script>
+function flipCard() {
+    document.querySelector('.card').classList.toggle('flipped');
+}
+</script>
+
+</body>
+</html>
